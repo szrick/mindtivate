@@ -45,6 +45,12 @@ export interface Env {
   // and Secrets → Secret), never a plain var. Anyone with this value can
   // forge a confirmation token for any email address.
   CONFIRM_SECRET: string;
+  // Secret — must be a Worker Secret, never a plain var (see
+  // docs/SETUP.md). Optional: when unset, handleSubscribe() skips
+  // Turnstile verification entirely, same as before this existed — the
+  // matching PUBLIC_TURNSTILE_SITE_KEY build var controls whether the
+  // client even renders a widget, so the two are meant to be set together.
+  TURNSTILE_SECRET_KEY?: string;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -435,13 +441,16 @@ function handleGoLink(pathname: string, request: Request): Response {
 
 async function readSubmission(
   request: Request,
-): Promise<{ email: string; honeypot: string; isJson: boolean }> {
+): Promise<{ email: string; honeypot: string; turnstileToken: string; isJson: boolean }> {
   const contentType = request.headers.get('content-type') ?? '';
   if (contentType.includes('application/json')) {
     const body = (await request.json()) as Record<string, unknown>;
     return {
       email: String(body.email ?? '').trim(),
       honeypot: String(body.company ?? '').trim(),
+      // Same field name Turnstile's widget auto-fills into a hidden input
+      // inside its own container — see src/lib/turnstile.ts.
+      turnstileToken: String(body['cf-turnstile-response'] ?? '').trim(),
       isJson: true,
     };
   }
@@ -449,8 +458,28 @@ async function readSubmission(
   return {
     email: String(form.get('email') ?? '').trim(),
     honeypot: String(form.get('company') ?? '').trim(),
+    turnstileToken: String(form.get('cf-turnstile-response') ?? '').trim(),
     isJson: false,
   };
+}
+
+// Verifies a Turnstile token against Cloudflare's siteverify endpoint.
+// Each token is single-use on Cloudflare's side regardless of the result
+// here — a failed submission needs a fresh token before retrying (see
+// resetTurnstileWidget in src/lib/turnstile.ts).
+async function verifyTurnstileToken(token: string, remoteIp: string | null, env: Env): Promise<boolean> {
+  const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY ?? '', response: token });
+  if (remoteIp) body.set('remoteip', remoteIp);
+
+  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body,
+  });
+  if (!res.ok) return false;
+
+  const data = (await res.json()) as { success?: boolean };
+  return data.success === true;
 }
 
 async function handleSubscribe(request: Request, env: Env): Promise<Response> {
@@ -460,9 +489,10 @@ async function handleSubscribe(request: Request, env: Env): Promise<Response> {
 
   let email: string;
   let honeypot: string;
+  let turnstileToken: string;
   let isJson: boolean;
   try {
-    ({ email, honeypot, isJson } = await readSubmission(request));
+    ({ email, honeypot, turnstileToken, isJson } = await readSubmission(request));
   } catch {
     return jsonResponse({ error: 'Invalid request body' }, 400);
   }
@@ -480,6 +510,16 @@ async function handleSubscribe(request: Request, env: Env): Promise<Response> {
 
   if (!email || !EMAIL_RE.test(email)) {
     return fail('Please enter a valid email address.', 400);
+  }
+
+  // Optional: only enforced once TURNSTILE_SECRET_KEY is actually
+  // configured (see its comment on Env), same as PUBLIC_CF_BEACON_TOKEN
+  // being the client-side half of this pair.
+  if (env.TURNSTILE_SECRET_KEY) {
+    const remoteIp = request.headers.get('CF-Connecting-IP');
+    if (!turnstileToken || !(await verifyTurnstileToken(turnstileToken, remoteIp, env))) {
+      return fail('Please complete the CAPTCHA and try again.', 400);
+    }
   }
 
   if (!env.RESEND_API_KEY || !env.CONFIRM_SECRET || !env.RESEND_FROM_EMAIL) {

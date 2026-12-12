@@ -8,6 +8,8 @@
 // each form directly: InlineNewsletter.astro clones a NewsletterBox into
 // the article body client-side, after this module may already have run,
 // so a form can exist that predates this script's execution.
+import { resetTurnstileWidget } from './turnstile';
+
 let initialized = false;
 
 export function initNewsletterForms(): void {
@@ -25,6 +27,13 @@ export function initNewsletterForms(): void {
     const email = String(formData.get('email') ?? '').trim();
     if (!email) return;
 
+    // Same field name Turnstile's own widget auto-fills into a hidden
+    // input inside its container -- reusing it here (rather than
+    // inventing a different key) means the no-JS form fallback (a plain
+    // HTML POST, no fetch involved) and this fetch path both hand
+    // worker/index.ts the token under one name.
+    const turnstileToken = String(formData.get('cf-turnstile-response') ?? '').trim();
+
     if (submitBtn) submitBtn.disabled = true;
     if (statusEl) {
       statusEl.hidden = false;
@@ -35,7 +44,11 @@ export function initNewsletterForms(): void {
       const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, company: formData.get('company') ?? '' }),
+        body: JSON.stringify({
+          email,
+          company: formData.get('company') ?? '',
+          'cf-turnstile-response': turnstileToken,
+        }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
 
@@ -47,10 +60,15 @@ export function initNewsletterForms(): void {
       } else {
         if (statusEl) statusEl.textContent = data.error || 'Something went wrong — please try again.';
         if (submitBtn) submitBtn.disabled = false;
+        // The token above was either already consumed by the server's
+        // verification call or never existed -- either way, a retry
+        // needs a fresh one before it stands any chance of passing.
+        resetTurnstileWidget(form);
       }
     } catch {
       if (statusEl) statusEl.textContent = 'Something went wrong — please try again.';
       if (submitBtn) submitBtn.disabled = false;
+      resetTurnstileWidget(form);
     }
   });
 }

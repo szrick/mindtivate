@@ -518,6 +518,35 @@ upload and approves it (see `docs/COMPLIANCE.md`'s YouTube section).
    Raise it only by requesting a quota increase from Google, a review
    process that can take days.
 
+## 7c. Cloudflare Turnstile — CAPTCHA for newsletter signup (optional)
+
+Both newsletter signup boxes (`NewsletterSignup.astro`, `NewsletterBox.astro`)
+can show a Cloudflare Turnstile widget alongside the existing honeypot field,
+and `worker/index.ts`'s `/api/subscribe` handler verifies the token
+server-side before creating the Resend contact. This is entirely optional —
+with neither var below set, the widget is simply omitted and signup works
+exactly as before (honeypot only).
+
+1. Cloudflare dashboard → **Turnstile** → **Add site**. Enter the site's
+   domain, choose a widget mode (Managed is the typical default), and
+   create it. This gives you a **Site Key** and a **Secret Key**.
+2. Add the Site Key to `.env` as `PUBLIC_TURNSTILE_SITE_KEY` (see
+   `.env.example`) — the `PUBLIC_` prefix is required, same reasoning as
+   `PUBLIC_CF_BEACON_TOKEN` in section 7a: Astro only exposes
+   `PUBLIC_`-prefixed vars to the browser build, and this one has to reach
+   the browser to render the widget at all. It's not a secret — Turnstile
+   site keys are meant to be public, visible in every page's HTML.
+3. Set the Secret Key as a **Secret** on the Worker (Cloudflare dashboard →
+   Workers & Pages → mindtivate → Settings → Variables and Secrets — or
+   `wrangler secret put TURNSTILE_SECRET_KEY`), named
+   `TURNSTILE_SECRET_KEY`. This one IS a credential — anyone holding it
+   could forge a passing verification — so it must never go in
+   `wrangler.jsonc` or `.env`.
+4. **Rebuild and redeploy** after setting `PUBLIC_TURNSTILE_SITE_KEY` — like
+   the analytics beacon token in section 7a, it's baked in at build time,
+   so set it wherever `npm run build` actually runs for your live deploy,
+   not just local `.env`.
+
 ## 8. Verify
 
 ```bash

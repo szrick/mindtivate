@@ -12,6 +12,8 @@ import NewsletterBox from './NewsletterBox.astro';
 </template>
 
 <script>
+  import { renderTurnstileWidgets } from '../lib/turnstile';
+
   function pickAnchor(blocks: Element[], targetIndex: number): Element | null {
     for (let i = targetIndex; i < blocks.length; i++) {
       const el = blocks[i];
@@ -33,7 +35,16 @@ import NewsletterBox from './NewsletterBox.astro';
     if (!anchor) return;
 
     const clone = template.content.cloneNode(true) as DocumentFragment;
+    // Grab the root before insertion moves the fragment's children into the
+    // live document (a DocumentFragment is emptied by that move, so this
+    // reference has to be taken first).
+    const insertedRoot = clone.firstElementChild;
     anchor.after(clone);
+
+    // The Turnstile script's own implicit auto-scan already ran at page
+    // load, long before this clone existed -- render its widget explicitly
+    // now that it's actually in the DOM.
+    if (insertedRoot) renderTurnstileWidgets(insertedRoot);
   }
 
   if (document.readyState === 'loading') {

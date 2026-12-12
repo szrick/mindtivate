@@ -18,6 +18,11 @@ const headline = settings?.data.newsletterHeadline ?? 'Mindtivate Insights';
 const subtext =
   settings?.data.newsletterSubtext ??
   'Health, fitness, beauty, hormones, relationships, and practical tips for living well, delivered to your inbox free.';
+
+// Optional -- see docs/SETUP.md. Omitting the widget entirely (rather
+// than rendering one that can never succeed) when this isn't set keeps
+// local/preview builds working without it configured.
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 
 <section id={id} class="newsletter">
@@ -50,6 +55,7 @@ const subtext =
           placeholder="you@example.com"
           autocomplete="email"
         />
+        {turnstileSiteKey && <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>}
         <button type="submit" class="btn btn-primary">Sign up</button>
       </form>
       <p class="newsletter-status" data-newsletter-status role="status" aria-live="polite" hidden></p>
@@ -192,9 +198,18 @@ const subtext =
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
   }
+
+  /* Full width of its own line under the input+button row -- the
+     widget's own rendered size (~300px) doesn't divide evenly with
+     those as flex siblings otherwise. */
+  .cf-turnstile {
+    flex-basis: 100%;
+  }
 </style>
 
 <script>
   import { initNewsletterForms } from '../lib/newsletter';
+  import { renderTurnstileWidgets } from '../lib/turnstile';
   initNewsletterForms();
+  renderTurnstileWidgets();
 </script>
