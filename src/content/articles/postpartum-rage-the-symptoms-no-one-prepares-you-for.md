@@ -22,6 +22,7 @@ tags:
   - new mothers
   - mental health
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006482/"
+newsletterSentAt: 2026-09-13
 ---
 ## The symptom nobody warned you about
 

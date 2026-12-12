@@ -13,6 +13,7 @@ tags:
   - boundaries
   - communication
   - living arrangements
+newsletterSentAt: 2026-11-04
 ---
 ## You're not broken for wanting your own space
 

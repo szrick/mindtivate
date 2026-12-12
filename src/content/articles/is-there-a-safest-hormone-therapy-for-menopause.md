@@ -20,6 +20,7 @@ tags:
   - HRT
   - hormones
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006449/"
+newsletterSentAt: 2026-09-13
 ---
 ## Why "is HRT safe" doesn't have one answer
 

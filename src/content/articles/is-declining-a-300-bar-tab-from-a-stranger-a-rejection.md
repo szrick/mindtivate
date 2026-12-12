@@ -20,6 +20,7 @@ tags:
   - social dynamics
   - dating etiquette
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006392/"
+newsletterSentAt: 2026-09-19
 ---
 ## The actual question underneath
 

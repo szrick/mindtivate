@@ -20,6 +20,7 @@ tags:
   - stretching
   - joint health
 youtubeShortUrl: "https://www.youtube.com/shorts/OsChUomoiPo"
+newsletterSentAt: 2026-09-19
 ---
 ## Why you can't sit cross-legged comfortably
 

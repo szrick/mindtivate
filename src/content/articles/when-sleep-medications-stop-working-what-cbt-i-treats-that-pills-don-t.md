@@ -21,6 +21,7 @@ tags:
   - "CBT-I"
   - medication
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006739/"
+newsletterSentAt: 2026-09-15
 ---
 ## The medication carousel
 

@@ -13,6 +13,7 @@ tags:
   - sleep quality
   - side sleeping
   - noise masking
+newsletterSentAt: 2026-11-24
 ---
 ## Why traditional earplugs hurt side sleepers
 

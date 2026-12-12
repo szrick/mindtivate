@@ -1,0 +1,108 @@
+name: Newsletter — email on new article
+
+# Finds published articles missing newsletterSentAt (see
+# find-un-newslettered-articles.mjs) and, for each, drafts a subject +
+# teaser with Poe and sends it as a Resend broadcast immediately via
+# 7-newsletter-broadcast.mjs's --auto-send mode — per explicit decision,
+# fully automatic with no human review step (the article itself already
+# went through stage 4's review before it was published; this just
+# announces it to subscribers). Records newsletterSentAt back onto the
+# article so it isn't picked up again.
+#
+# Triggered by any push to main that touches an article file — this
+# covers both the automated content-pipeline.yml publishes and any
+# manual publish via Pages CMS. Capped at a few per run (see the `limit`
+# input) as a safety net: it should normally only ever find the one
+# article that was just published, but a large catch-up backlog (e.g.
+# right after this workflow was introduced) shouldn't turn into a burst
+# of emails in one run.
+#
+# This workflow's own commit (recording newsletterSentAt) also touches
+# article files and would otherwise re-trigger itself — GitHub Actions
+# doesn't fire push-triggered workflows from a push made with the
+# default GITHUB_TOKEN, which is what the final step uses, so this
+# doesn't loop. Even if that guarantee ever changed, the next run would
+# just find nothing left to send (newsletterSentAt is already set) and
+# exit immediately.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/articles/**'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Max articles to email this run'
+        required: false
+        type: string
+        default: '3'
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    # Default GITHUB_TOKEN is read-only on this repo; recording
+    # newsletterSentAt needs write access to commit and push it.
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Send newsletter(s) for newly-published article(s)
+        run: |
+          mapfile -t slugs < <(node scripts/pipeline/find-un-newslettered-articles.mjs | head -"${{ inputs.limit || '3' }}")
+          if [ ${#slugs[@]} -eq 0 ]; then
+            echo "No published articles missing a newsletter send — nothing to do."
+            exit 0
+          fi
+          for slug in "${slugs[@]}"; do
+            echo "::group::Emailing newsletter for $slug"
+            # One bad draft/send must not take down the whole batch --
+            # under `bash -e`, letting this propagate would abort the
+            # loop, leaving any already-sent slugs in this run fine (each
+            # already recorded its own newsletterSentAt) but skipping the
+            # rest. Skip just this slug and continue; it has no
+            # newsletterSentAt written, so the next run's finder picks it
+            # up again automatically.
+            if ! npm run pipeline:newsletter -- --slug "$slug" --auto-send; then
+              echo "::warning::Newsletter send failed for $slug -- skipping, will be retried on a future run"
+            fi
+            echo "::endgroup::"
+          done
+        env:
+          POE_API_KEY: ${{ secrets.POE_API_KEY }}
+          POE_MODEL: ${{ vars.POE_MODEL }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_AUDIENCE_ID: ${{ vars.RESEND_AUDIENCE_ID }}
+          RESEND_FROM_EMAIL: ${{ vars.RESEND_FROM_EMAIL }}
+
+      - name: Check for changes
+        id: check
+        run: |
+          if git status --porcelain -- src/content/articles scripts/pipeline/output/newsletter-broadcast-drafts | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No changes — nothing was sent, or nothing needed sending."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and push straight to main
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/content/articles scripts/pipeline/output/newsletter-broadcast-drafts
+          git commit \
+            -m 'content: send new-article newsletter(s)' \
+            -m 'Drafted and sent automatically — see docs/CONTENT_PIPELINE.md stage 7.'
+          git push origin HEAD:main

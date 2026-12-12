@@ -22,6 +22,7 @@ tags:
   - boundaries
   - behavior
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138980979013/"
+newsletterSentAt: 2026-10-16
 ---
 ## The problem: a friendship that's all friction
 

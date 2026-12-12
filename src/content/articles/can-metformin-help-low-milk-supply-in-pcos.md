@@ -14,6 +14,7 @@ tags:
   - postpartum
   - insulin resistance
   - metformin
+newsletterSentAt: 2026-09-22
 ---
 ## The problem: you've done everything the lists tell you to do
 

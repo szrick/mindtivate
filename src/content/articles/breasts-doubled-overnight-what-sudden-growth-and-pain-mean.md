@@ -14,6 +14,7 @@ tags:
   - hormones
   - breast health
 seoTitle: "Sudden Breast Growth in a Week: What It Means"
+newsletterSentAt: 2026-12-04
 ---
 ## When breast size changes this fast, it's not just about finding a bigger bra
 

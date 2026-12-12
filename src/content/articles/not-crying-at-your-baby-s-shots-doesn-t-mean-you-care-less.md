@@ -19,6 +19,7 @@ tags:
   - parenting guilt
   - baby vaccines
   - attachment
+newsletterSentAt: 2026-10-30
 ---
 ## The expectation that you'll cry
 

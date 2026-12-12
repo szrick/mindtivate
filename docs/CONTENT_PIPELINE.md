@@ -539,8 +539,22 @@ secret.
 Emails subscribers when an article publishes — the "notify people on a
 new post" piece that Sender's RSS-to-email automation used to handle,
 rewritten against Resend since subscribers now live there (see "Newsletter
-signup" above). Same two-step, human-gated pattern as stage 6: nothing
-sends until you approve the draft.
+signup" above).
+
+**Fully automatic as of `newsletter-auto-send.yml`** (per explicit
+decision — the per-article human-review gate was deliberately dropped,
+unlike stage 6's Reddit drafts): any push to `main` touching
+`src/content/articles/**` finds every published article still missing
+`newsletterSentAt` (via `find-un-newslettered-articles.mjs`, capped at a
+few per run) and sends its "new article" email immediately — no PR, no
+approval step. The article itself already went through stage 4's review
+before `status: published`; this workflow just announces it. Each send
+records `newsletterSentAt` back onto the article's frontmatter so it
+isn't emailed twice.
+
+The original two-step, human-gated CLI flow still works for a manual
+one-off (e.g. re-sending for an article that somehow never got one, or
+drafting one to review/edit before sending by hand):
 
 ```bash
 # 1. Draft a subject + teaser with Poe (writes a JSON file, sends nothing)
@@ -550,10 +564,18 @@ npm run pipeline:newsletter -- --slug your-article-slug
 #    — edit subject/teaser/html if needed, change "approved": false to
 #    "approved": true. Then:
 npm run pipeline:newsletter -- --slug your-article-slug --send
+
+# Or skip both steps and draft + send immediately, same as the automated
+# workflow does (this also records newsletterSentAt):
+npm run pipeline:newsletter -- --slug your-article-slug --auto-send
 ```
 
 Requires `RESEND_API_KEY`, `RESEND_AUDIENCE_ID`, and `RESEND_FROM_EMAIL`
-in `.env` — see `.env.example` and docs/SETUP.md section 7.
+in `.env` — see `.env.example` and docs/SETUP.md section 7. For the
+scheduled workflow, the same three are needed as repo secret
+(`RESEND_API_KEY`, alongside `POE_API_KEY`) and repo variables
+(`RESEND_AUDIENCE_ID`, `RESEND_FROM_EMAIL`, `POE_MODEL`) — same as
+section 7's step 6 and `weekly-digest.yml`'s requirements.
 `RESEND_FROM_EMAIL`'s domain must be a verified sending domain in Resend
 (Domains → Add Domain in the Resend dashboard, then add the DNS records
 it gives you via Cloudflare's DNS tab), or sending will fail.

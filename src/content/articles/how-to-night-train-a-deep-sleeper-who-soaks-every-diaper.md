@@ -13,6 +13,7 @@ tags:
   - toddlers
   - bedwetting
   - sleep
+newsletterSentAt: 2026-11-01
 ---
 ## Why nighttime dryness doesn't follow daytime training
 

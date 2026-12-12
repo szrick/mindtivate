@@ -15,6 +15,7 @@ tags:
   - maternal mental health
   - daycare
   - separation anxiety
+newsletterSentAt: 2026-11-26
 ---
 ## The anger is real—and it makes sense
 

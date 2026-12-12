@@ -20,6 +20,7 @@ tags:
   - dermatology
   - benzoyl peroxide
   - sunscreen
+newsletterSentAt: 2026-11-16
 ---
 ## The short answer: not every step needs a wait
 

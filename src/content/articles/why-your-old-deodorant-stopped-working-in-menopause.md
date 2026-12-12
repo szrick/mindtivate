@@ -16,6 +16,7 @@ tags:
   - sweating
   - antiperspirant
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981007023/"
+newsletterSentAt: 2026-09-08
 ---
 ## Why menopause changes your sweat
 

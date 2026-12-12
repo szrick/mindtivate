@@ -16,6 +16,7 @@ tags:
   - grocery shopping
   - nutrition planning
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006192/"
+newsletterSentAt: 2026-09-05
 ---
 ## The backward-math problem no one talks about
 

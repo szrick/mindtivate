@@ -17,6 +17,7 @@ tags:
   - stress response
 updatedDate: 2026-09-04
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006294/"
+newsletterSentAt: 2026-09-03
 ---
 ## When anxiety turns you into a sprinkler
 

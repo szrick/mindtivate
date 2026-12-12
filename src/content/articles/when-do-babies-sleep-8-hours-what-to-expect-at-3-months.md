@@ -21,6 +21,7 @@ tags:
   - postpartum
   - infant development
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138980979007/"
+newsletterSentAt: 2026-10-12
 ---
 ## The reality check you need at 6 weeks
 

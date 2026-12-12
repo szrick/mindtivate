@@ -19,6 +19,7 @@ tags:
   - boundaries
   - stress
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006990/"
+newsletterSentAt: 2026-09-14
 ---
 ## The advice that keeps missing the point
 

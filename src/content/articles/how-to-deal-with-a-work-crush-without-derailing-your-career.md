@@ -17,6 +17,7 @@ tags:
   - career
   - crushes
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006206/"
+newsletterSentAt: 2026-09-15
 ---
 ## When someone else names what you've been noticing
 

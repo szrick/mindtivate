@@ -13,6 +13,7 @@ tags:
   - sexual health
   - "self-worth"
   - relationships
+newsletterSentAt: 2026-12-08
 ---
 ## Why this shame feels so intense
 

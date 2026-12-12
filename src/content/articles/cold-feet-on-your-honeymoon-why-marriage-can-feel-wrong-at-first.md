@@ -17,6 +17,7 @@ tags:
   - "in-laws"
   - communication
 youtubeShortUrl: "https://www.youtube.com/shorts/h43w3zyiZKQ"
+newsletterSentAt: 2026-09-20
 ---
 ## You're not alone—and it doesn't mean you made a mistake
 

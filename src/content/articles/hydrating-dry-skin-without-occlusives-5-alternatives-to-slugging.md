@@ -21,6 +21,7 @@ tags:
   - moisturizer
   - hydration
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006388/"
+newsletterSentAt: 2026-09-22
 ---
 ## Why heavy occlusives feel impossible in dry climates
 

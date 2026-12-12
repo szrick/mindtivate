@@ -13,6 +13,7 @@ tags:
   - menstrual discs
   - menstruation
   - intimacy
+newsletterSentAt: 2026-12-06
 ---
 ## The problem: timing doesn't always cooperate
 

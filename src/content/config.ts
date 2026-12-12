@@ -36,6 +36,11 @@ const articles = defineCollection({
       pinterestPinUrl: z.string().url().optional(),
       redditCommentUrl: z.string().url().optional(),
       youtubeShortUrl: z.string().url().optional(),
+      // Set once the "new article" newsletter broadcast has gone out for
+      // this article (see scripts/pipeline/7-newsletter-broadcast.mjs and
+      // find-un-newslettered-articles.mjs) -- its absence is what marks an
+      // article as still needing one.
+      newsletterSentAt: z.coerce.date().optional(),
       tags: z.array(z.string()).default([]),
     }),
 });

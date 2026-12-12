@@ -16,6 +16,7 @@ tags:
   - "anti-aging"
   - skincare
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006664/"
+newsletterSentAt: 2026-09-20
 ---
 ## Why deep forehead lines show up earlier than you'd expect
 

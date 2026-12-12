@@ -15,6 +15,7 @@ tags:
   - weaning
   - postpartum
   - lactation
+newsletterSentAt: 2026-10-20
 ---
 ## The short answer: weeks, not days
 

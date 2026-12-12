@@ -16,6 +16,7 @@ tags:
   - exfoliation
   - event prep
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006288/"
+newsletterSentAt: 2026-09-04
 ---
 ## The reality of a two-week timeline
 

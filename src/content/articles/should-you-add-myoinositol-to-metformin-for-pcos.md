@@ -19,6 +19,7 @@ tags:
   - insulin resistance
 heroImageAlt: "Lifestyle photo related to \"Should You Add Myoinositol to Metformin for PCOS?\""
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006540/"
+newsletterSentAt: 2026-08-28
 ---
 ## The question behind the supplement
 

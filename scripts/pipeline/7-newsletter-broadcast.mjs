@@ -1,22 +1,29 @@
 #!/usr/bin/env node
 // Stage 7: draft and send a "new article" newsletter broadcast via Resend.
 //
-// Two-step, human-gated by design (same pattern as stage 6's Reddit
-// engagement drafts — see docs/COMPLIANCE.md): this script never sends on
-// its first run. It writes a draft to
-// scripts/pipeline/output/newsletter-broadcast-drafts/<slug>.json with
-// "approved": false. A human must open that file, edit the subject/teaser
-// if needed, and change it to "approved": true before `--send` will do
-// anything.
+// Three modes:
+//   npm run pipeline:newsletter -- --slug some-article-slug              # draft only, human-gated
+//   npm run pipeline:newsletter -- --slug some-article-slug --send        # send, only if approved
+//   npm run pipeline:newsletter -- --slug some-article-slug --auto-send   # draft AND send immediately
 //
-// Usage:
-//   npm run pipeline:newsletter -- --slug some-article-slug          # draft only
-//   npm run pipeline:newsletter -- --slug some-article-slug --send    # send, only if approved
+// The first two are the original two-step, human-gated flow (same
+// pattern as stage 6's Reddit engagement drafts): nothing sends until a
+// human opens the draft JSON and flips "approved": true.
+//
+// --auto-send is what newsletter-auto-send.yml uses instead, for
+// articles find-un-newslettered-articles.mjs finds still missing a
+// newsletterSentAt -- per explicit decision, the "new article" email now
+// goes out with no human review step (the content itself -- the
+// article -- already went through stage 4's review before publishing;
+// this just announces it). It still writes the same draft JSON (for a
+// record of what was actually sent) and, on success, records
+// newsletterSentAt back onto the article's frontmatter so this slug
+// isn't picked up again.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadEnv } from '../lib/env.mjs';
 import { askPoeForJson } from '../lib/poe.mjs';
-import { readFrontmatter } from '../lib/frontmatter.mjs';
+import { readFrontmatter, upsertFrontmatterField } from '../lib/frontmatter.mjs';
 import { createBroadcast } from '../lib/resend.mjs';
 
 loadEnv();
@@ -40,10 +47,11 @@ subscribers. Mindtivate is an evidence-based women's health/wellness site
 Output strict JSON only: {"subject": "...", "teaser": "..."}`;
 
 function parseArgs(argv) {
-  const args = { send: false };
+  const args = { send: false, autoSend: false };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--slug') args.slug = argv[++i];
     else if (argv[i] === '--send') args.send = true;
+    else if (argv[i] === '--auto-send') args.autoSend = true;
   }
   return args;
 }
@@ -73,10 +81,20 @@ function renderText({ title, teaser, link }) {
   return `${title}\n\n${teaser}\n\nRead the full article: ${link}`;
 }
 
+async function draftSubjectAndTeaser(article, link) {
+  console.log('Drafting subject + teaser with Poe...');
+  const { subject, teaser } = await askPoeForJson({
+    system: SYSTEM_PROMPT,
+    prompt: `Article title: "${article.title}"\nArticle description: ${article.description}\nCategory: ${article.category}\nArticle link: ${link}\n\nWrite the subject and teaser.`,
+    maxTokens: 400,
+  });
+  return { subject, teaser };
+}
+
 async function run() {
   const args = parseArgs(process.argv.slice(2));
   if (!args.slug) {
-    console.error('Usage: npm run pipeline:newsletter -- --slug <article-slug> [--send]');
+    console.error('Usage: npm run pipeline:newsletter -- --slug <article-slug> [--send | --auto-send]');
     process.exitCode = 1;
     return;
   }
@@ -97,6 +115,58 @@ async function run() {
   mkdirSync(DRAFTS_DIR, { recursive: true });
   const draftPath = `${DRAFTS_DIR}/${args.slug}.json`;
   const link = `${SITE_URL}/articles/${args.slug}/`;
+
+  if (args.autoSend) {
+    if (article.newsletterSentAt) {
+      console.error(`${args.slug} already has newsletterSentAt set (${article.newsletterSentAt}) -- skipping.`);
+      process.exitCode = 1;
+      return;
+    }
+
+    const from = process.env.RESEND_FROM_EMAIL;
+    if (!from) throw new Error('Missing required env var: RESEND_FROM_EMAIL (e.g. "Mindtivate Insights <insights@mindtivate.com>")');
+
+    const { subject, teaser } = await draftSubjectAndTeaser(article, link);
+    const html = renderHtml({ title: article.title, teaser, link });
+    const text = renderText({ title: article.title, teaser, link });
+
+    console.log(`Sending broadcast: "${subject}"...`);
+    const result = await createBroadcast({
+      from,
+      subject,
+      html,
+      text,
+      name: `New article: ${args.slug}`,
+      send: true,
+    });
+
+    const sentAt = new Date().toISOString();
+    writeFileSync(
+      draftPath,
+      JSON.stringify(
+        {
+          slug: args.slug,
+          articleTitle: article.title,
+          articleLink: link,
+          subject,
+          teaser,
+          html,
+          text,
+          approved: true,
+          generatedAt: sentAt,
+          sentAt,
+          broadcastId: result.id,
+        },
+        null,
+        2,
+      ),
+    );
+
+    const updatedArticle = upsertFrontmatterField(readFileSync(articlePath, 'utf8'), 'newsletterSentAt', new Date());
+    writeFileSync(articlePath, updatedArticle);
+    console.log(`Sent and recorded newsletterSentAt on ${articlePath}.`, result.id ?? '');
+    return;
+  }
 
   if (args.send) {
     if (!existsSync(draftPath)) {
@@ -135,12 +205,7 @@ async function run() {
     return;
   }
 
-  console.log('Drafting subject + teaser with Poe...');
-  const { subject, teaser } = await askPoeForJson({
-    system: SYSTEM_PROMPT,
-    prompt: `Article title: "${article.title}"\nArticle description: ${article.description}\nCategory: ${article.category}\nArticle link: ${link}\n\nWrite the subject and teaser.`,
-    maxTokens: 400,
-  });
+  const { subject, teaser } = await draftSubjectAndTeaser(article, link);
 
   const html = renderHtml({ title: article.title, teaser, link });
   const text = renderText({ title: article.title, teaser, link });

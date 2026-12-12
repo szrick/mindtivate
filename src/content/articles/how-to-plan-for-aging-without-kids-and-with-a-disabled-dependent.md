@@ -18,6 +18,7 @@ tags:
   - "long-term care planning"
   - legal planning
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006300/"
+newsletterSentAt: 2026-09-26
 ---
 ## The question that keeps you up at night
 

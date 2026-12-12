@@ -17,6 +17,7 @@ tags:
   - social anxiety
   - assertiveness
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006381/"
+newsletterSentAt: 2026-09-17
 ---
 ## Why being stared at feels different when you're autistic
 

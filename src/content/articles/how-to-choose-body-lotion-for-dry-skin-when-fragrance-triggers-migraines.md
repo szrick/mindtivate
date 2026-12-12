@@ -20,6 +20,7 @@ tags:
   - body lotion
 heroImageAlt: "Lifestyle photo related to \"How to Choose Body Lotion for Dry Skin When Fragrance Triggers Migraines\""
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006200/"
+newsletterSentAt: 2026-08-28
 ---
 ## The fragrance-hydration dilemma
 

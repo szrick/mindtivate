@@ -16,6 +16,7 @@ tags:
   - mobility
   - equipment
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006560/"
+newsletterSentAt: 2026-09-04
 ---
 ## Why people reach for sliders in the first place
 

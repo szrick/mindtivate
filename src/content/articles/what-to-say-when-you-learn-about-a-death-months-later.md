@@ -17,6 +17,7 @@ tags:
   - loss
 updatedDate: 2026-09-04
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006731/"
+newsletterSentAt: 2026-09-01
 ---
 ## The problem: discovering a loss long after it happened
 

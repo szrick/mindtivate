@@ -17,6 +17,7 @@ tags:
   - body changes
   - comfort
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006834/"
+newsletterSentAt: 2026-09-17
 ---
 ## Why bra shopping suddenly feels impossible
 

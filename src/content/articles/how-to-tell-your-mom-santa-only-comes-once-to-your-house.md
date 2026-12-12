@@ -20,6 +20,7 @@ tags:
   - parenting
   - holidays
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138980978991/"
+newsletterSentAt: 2026-10-18
 ---
 ## Why this conversation feels so hard
 

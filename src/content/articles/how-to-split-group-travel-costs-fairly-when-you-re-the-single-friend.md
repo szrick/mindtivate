@@ -18,6 +18,7 @@ tags:
   - money
   - single
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006312/"
+newsletterSentAt: 2026-10-02
 ---
 ## Why this keeps happening
 

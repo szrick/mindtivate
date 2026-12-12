@@ -19,6 +19,7 @@ tags:
   - morning workouts
 heroImageAlt: "Lifestyle photo related to \"Should You Take Pre-Workout for Early Morning Classes?\""
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006552/"
+newsletterSentAt: 2026-08-25
 ---
 ## The early-morning-class problem
 

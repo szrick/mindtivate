@@ -22,6 +22,7 @@ tags:
   - sleep aids
   - headaches
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006460/"
+newsletterSentAt: 2026-09-20
 ---
 ## When sleepless nights start causing headaches
 

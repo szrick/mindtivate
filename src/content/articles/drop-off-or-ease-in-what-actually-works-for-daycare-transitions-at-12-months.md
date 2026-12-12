@@ -17,6 +17,7 @@ tags:
   - toddler development
   - working parents
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981004351/"
+newsletterSentAt: 2026-09-19
 ---
 ## The question every parent switching care asks
 

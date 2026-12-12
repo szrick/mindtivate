@@ -20,6 +20,7 @@ tags:
   - metabolism
   - appetite
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981004338/"
+newsletterSentAt: 2026-09-08
 ---
 ## The question behind the question
 

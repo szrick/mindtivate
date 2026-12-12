@@ -18,6 +18,7 @@ tags:
   - mental health
   - contraception
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981004366/"
+newsletterSentAt: 2026-09-14
 ---
 ## "I feel like a different person" is a common complaint, not a coincidence
 

@@ -13,6 +13,7 @@ tags:
   - pumping
   - postpartum
   - new mom
+newsletterSentAt: 2026-11-08
 ---
 ## The real question behind the equipment
 

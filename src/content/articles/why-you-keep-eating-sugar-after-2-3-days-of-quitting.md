@@ -19,6 +19,7 @@ tags:
   - snacking
   - eating habits
   - cravings
+newsletterSentAt: 2026-11-30
 ---
 ## The 2-3 day pattern isn't a willpower problem
 

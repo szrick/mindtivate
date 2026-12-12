@@ -18,6 +18,7 @@ tags:
   - mental health
 updatedDate: 2026-09-14
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006374/"
+newsletterSentAt: 2026-09-08
 ---
 ## Why regret starts to feel like a pattern
 

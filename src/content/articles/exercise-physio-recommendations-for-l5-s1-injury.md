@@ -17,6 +17,7 @@ tags:
   - L5/S1
   - rehabilitation
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981004358/"
+newsletterSentAt: 2026-09-20
 ---
 ## Why L5/S1 injuries need a specific approach
 

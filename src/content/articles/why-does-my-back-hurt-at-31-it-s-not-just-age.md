@@ -13,6 +13,7 @@ tags:
   - posture
   - movement
   - pain management
+newsletterSentAt: 2026-11-22
 ---
 ## It's not age—but it might be how you're spending your days
 

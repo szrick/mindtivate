@@ -17,6 +17,7 @@ tags:
   - household chores
   - boundaries
   - emotional regulation
+newsletterSentAt: 2026-12-02
 ---
 ## You're not wrong for feeling frustrated
 

@@ -20,6 +20,7 @@ tags:
   - muscle tension
   - sleep disruption
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006825/"
+newsletterSentAt: 2026-09-06
 ---
 ## Why the same spot hurts, then fades, then comes right back
 

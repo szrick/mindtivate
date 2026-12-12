@@ -22,6 +22,7 @@ tags:
   - strength training
   - posture
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006653/"
+newsletterSentAt: 2026-09-13
 ---
 ## Why the heating pad keeps letting you down
 

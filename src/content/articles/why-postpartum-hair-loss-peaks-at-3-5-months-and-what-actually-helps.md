@@ -21,6 +21,7 @@ tags:
   - telogen effluvium
   - hormones
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006924/"
+newsletterSentAt: 2026-09-30
 ---
 ## Why you're shedding so much hair right now
 

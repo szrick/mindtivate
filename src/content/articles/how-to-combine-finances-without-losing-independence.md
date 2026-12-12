@@ -17,6 +17,7 @@ tags:
   - finances
   - communication
   - newlyweds
+newsletterSentAt: 2026-11-14
 ---
 ## Why money feels different when you're married
 

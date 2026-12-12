@@ -19,6 +19,7 @@ tags:
   - relationship conflict
   - household labor
   - boundaries
+newsletterSentAt: 2026-10-24
 ---
 ## The problem isn't that he doesn't help
 

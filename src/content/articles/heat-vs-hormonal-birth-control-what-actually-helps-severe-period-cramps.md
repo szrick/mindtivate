@@ -21,6 +21,7 @@ tags:
   - menstrual cramps
   - dysmenorrhea
   - heating pad
+newsletterSentAt: 2026-11-12
 ---
 ## When painkillers don't cut it
 

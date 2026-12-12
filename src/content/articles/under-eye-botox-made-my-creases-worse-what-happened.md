@@ -20,6 +20,7 @@ tags:
   - skincare
   - injectables
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006567/"
+newsletterSentAt: 2026-09-17
 ---
 ## Why under-eye Botox can backfire
 

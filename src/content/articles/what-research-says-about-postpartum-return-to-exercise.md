@@ -19,6 +19,7 @@ tags:
   - running
   - strength training
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006673/"
+newsletterSentAt: 2026-09-14
 ---
 ## The 6-week checkup isn't the finish line it feels like
 

@@ -20,6 +20,7 @@ tags:
   - surgery
   - sciatica
   - spine health
+newsletterSentAt: 2026-09-08
 ---
 ## Why your surgeon is recommending the bigger procedure
 

@@ -16,6 +16,7 @@ tags:
   - waking too early
   - sleep duration
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006633/"
+newsletterSentAt: 2026-09-08
 ---
 ## When waking too early becomes a real problem
 

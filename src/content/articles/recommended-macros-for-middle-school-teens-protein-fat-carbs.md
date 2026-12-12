@@ -20,6 +20,7 @@ tags:
   - macros
   - protein
   - adolescent health
+newsletterSentAt: 2026-11-10
 ---
 ## Why macro recommendations for teens aren't one-size-fits-all
 

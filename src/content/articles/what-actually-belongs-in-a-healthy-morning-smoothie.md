@@ -20,6 +20,7 @@ tags:
   - nutrition basics
   - whole foods
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006646/"
+newsletterSentAt: 2026-09-17
 ---
 ## The problem with smoothie advice online
 

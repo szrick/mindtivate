@@ -19,6 +19,7 @@ tags:
   - volume
 heroImageAlt: "Lifestyle photo related to \"Is Your Workout Routine Bloated or Just Balanced?\""
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006454/"
+newsletterSentAt: 2026-08-25
 ---
 ## When variety starts to feel like clutter
 

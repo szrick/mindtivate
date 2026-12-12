@@ -13,6 +13,7 @@ tags:
   - stretching
   - hip mobility
   - splits
+newsletterSentAt: 2026-11-18
 ---
 ## Why one month feels fast (and sometimes is)
 

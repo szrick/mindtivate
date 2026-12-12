@@ -16,6 +16,7 @@ tags:
   - sleep habits
   - stimulus control
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006843/"
+newsletterSentAt: 2026-09-22
 ---
 ## Why the advice feels wrong
 

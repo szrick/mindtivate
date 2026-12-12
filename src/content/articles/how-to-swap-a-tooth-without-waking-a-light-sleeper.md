@@ -19,6 +19,7 @@ tags:
   - sleep
   - tooth fairy
   - school age
+newsletterSentAt: 2026-11-28
 ---
 ## Why the tooth fairy gig gets harder after age five
 

@@ -17,6 +17,7 @@ tags:
   - child development
   - reading
   - early literacy
+newsletterSentAt: 2026-10-28
 ---
 ## The gap between picture books and chapter books feels huge
 

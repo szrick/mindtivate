@@ -21,6 +21,7 @@ tags:
   - "self-care"
   - beginner skincare
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006304/"
+newsletterSentAt: 2026-09-06
 ---
 ## When self-care falls off completely
 

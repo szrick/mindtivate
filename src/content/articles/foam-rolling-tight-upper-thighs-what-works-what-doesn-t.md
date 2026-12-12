@@ -14,6 +14,7 @@ tags:
   - IT band
   - stretching
   - muscle tightness
+newsletterSentAt: 2026-11-20
 ---
 ## The problem with rolling where it hurts
 

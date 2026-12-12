@@ -16,6 +16,7 @@ tags:
   - front splits
   - hip flexors
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981007017/"
+newsletterSentAt: 2026-09-18
 ---
 ## Why your routine stalls
 

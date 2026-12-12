@@ -21,6 +21,7 @@ tags:
   - weight loss
   - semaglutide
 pinterestPinUrl: "https://www.pinterest.com/pin/1115626138981006473/"
+newsletterSentAt: 2026-09-13
 ---
 ## They're the same drug — so why the different names?
 

@@ -13,6 +13,7 @@ tags:
   - weight loss
   - budget meals
   - insulin resistance
+newsletterSentAt: 2026-12-10
 ---
 ## The reality behind a 100-pound goal
 
