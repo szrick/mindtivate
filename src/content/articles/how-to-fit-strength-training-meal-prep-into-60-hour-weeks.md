@@ -4,7 +4,7 @@ description: When you're juggling work, school, wedding planning, and chronic
   health conditions, here's how to structure training and meal prep without
   burning out.
 pubDate: 2026-08-25
-updatedDate: 2026-09-04
+updatedDate: 2026-12-15
 category: Body
 heroImage: "./_images/how-to-fit-strength-training-meal-prep-into-60-hour-weeks-hero.webp"
 status: published
@@ -39,7 +39,7 @@ Shorter sessions help, too. A 45-minute workout that you actually complete beats
 
 The idea that meal prep requires a full day of cooking every weekend is one of the biggest barriers to actually doing it. You don't need to batch-cook every meal for the week in one go.
 
-Instead, think in terms of components, not full meals. Cook a big batch of protein (chicken thighs, ground turkey, tofu), roast a sheet pan of vegetables, and cook a large pot of rice or quinoa. Store them separately. You can mix and match throughout the week, which gives you variety without requiring a new recipe every time. The [USDA's time-saving meal prep guidance](https://www.myplate.gov/sites/default/files/2024-09/MyPlate-Partner-Resource-Healthy-Eating-And-Savings-Time-Saving.pdf) emphasizes reducing prep, cooking, and cleanup time by preparing ingredients in bulk and using simple cooking methods—exactly this approach.
+Instead, think in terms of components, not full meals. Cook a big batch of protein (chicken thighs, ground turkey, tofu), roast a sheet pan of vegetables, and cook a large pot of rice or quinoa. (If you're not sure [how much chicken or rice to actually buy](/articles/how-to-calculate-raw-ingredient-amounts-from-weekly-macros/), the math is simpler than it sounds.) Store them separately. You can mix and match throughout the week, which gives you variety without requiring a new recipe every time. The [USDA's time-saving meal prep guidance](https://www.myplate.gov/sites/default/files/2024-09/MyPlate-Partner-Resource-Healthy-Eating-And-Savings-Time-Saving.pdf) emphasizes reducing prep, cooking, and cleanup time by preparing ingredients in bulk and using simple cooking methods—exactly this approach.
 
 Another option: split your prep across two shorter sessions instead of one long one. Thirty minutes on Sunday and thirty minutes on Wednesday is often more sustainable than three hours straight, especially when you're already tired from a long shift or a full day of classes and field hours.
 
@@ -47,7 +47,7 @@ If you're aiming for fat loss and muscle gain, protein is the priority. Research
 
 ## Build decision-making into the system, not into your day
 
-Decision fatigue is real, and it compounds when you're managing a packed schedule and chronic health conditions. The fewer decisions you have to make in the moment—what to cook, what to eat, whether to go to the gym—the more likely you are to follow through.
+[Decision fatigue is real](/articles/why-work-life-balance-advice-ignores-the-mental-load/), and it compounds when you're managing a packed schedule and chronic health conditions. The fewer decisions you have to make in the moment—what to cook, what to eat, whether to go to the gym—the more likely you are to follow through.
 
 That means deciding *once* what your week looks like, then executing without relitigating the plan every day. Pick two or three training days at the start of the week and put them in your calendar like you would a work shift. Choose one or two meal prep windows and treat them the same way. [MyPlate's meal planning resource](https://www.myplate.gov/eathealthy/budget/budget-weekly-meals) walks through how to plan weekly meals and shop strategically so you're not deciding what to cook every single night.
 
