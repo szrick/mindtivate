@@ -171,7 +171,9 @@ function looksLikePainPoint(post) {
 // cost two slow failed requests per subreddit.
 const ARCTIC_SHIFT_DOWN_AFTER = 3;
 let arcticShiftFailStreak = 0;
-let arcticShiftDown = false;
+// RESEARCH_FORCE_REDDIT_BACKUP=1 skips Arctic Shift entirely and reads
+// only from the Reddit backup (for testing the backup on its own).
+let arcticShiftDown = process.env.RESEARCH_FORCE_REDDIT_BACKUP === '1';
 let backupUsedCount = 0;
 
 async function fetchFromArcticShift(subreddit, query) {

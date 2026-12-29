@@ -1,0 +1,32 @@
+name: TEMP test - Reddit backup (research only, no publishing)
+
+# Temporary check, only on the reddit-public-fallback branch: does Reddit
+# let GitHub's servers read its logged-out JSON? Runs stage 1 alone with
+# Arctic Shift skipped. No secrets, no drafting, no commit, no push.
+# Delete this file before merging the branch.
+
+on:
+  push:
+    branches: [reddit-public-fallback]
+    paths: ['.github/workflows/test-reddit-backup.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  research-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Stage 1 from the Reddit backup only
+        env:
+          RESEARCH_FORCE_REDDIT_BACKUP: '1'
+        run: npm run pipeline:research -- --subreddits loseit,nutrition,sleep,SkincareAddiction
+      - name: Show what it found
+        if: always()
+        run: cat scripts/pipeline/output/research-*.json | head -60 || true
