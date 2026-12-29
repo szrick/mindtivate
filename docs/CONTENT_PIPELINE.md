@@ -76,6 +76,17 @@ tokens behind manual approval). A real Reddit app is still required for
 stage 6's optional comment-posting, since that inherently needs an
 authenticated Reddit session — see that section below.
 
+**Backup source.** Arctic Shift is community-run with no uptime guarantee
+(it was down for most of late December 2026). When it fails twice for a
+subreddit, stage 1 tries the same read once from Reddit's own logged-out
+JSON listings (`scripts/lib/redditpublic.mjs`, e.g. `/r/<sub>/new.json`),
+still with no app or account. After 3 subreddits in a row where Arctic
+Shift failed, the rest of that run goes straight to the backup. Reddit's
+logged-out rate limit is low, so backup reads are spaced 6 seconds apart
+(a full scan takes a few minutes), and Reddit may refuse requests from
+GitHub's servers entirely — in that case stage 1 fails with the same
+"0 candidate pain points" error as before.
+
 ## 2. Product match (`scripts/pipeline/2-product-match.mjs`)
 
 For each pain point, asks a model (via the [Poe API](https://poe.com/api_key),

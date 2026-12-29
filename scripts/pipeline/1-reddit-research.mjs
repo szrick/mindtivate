@@ -20,6 +20,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadEnv } from '../lib/env.mjs';
 import { fetchSubredditPosts, searchSubreddit, permalinkFor } from '../lib/arcticshift.mjs';
+import { fetchSubredditPostsPublic, searchSubredditPublic } from '../lib/redditpublic.mjs';
 import { readFrontmatter } from '../lib/frontmatter.mjs';
 
 loadEnv();
@@ -160,28 +161,75 @@ function looksLikePainPoint(post) {
 // other subreddit's candidates too. One retry after a short pause covers
 // a genuinely transient blip; if it fails twice, this subreddit is
 // skipped (logged, not silent) and the run continues with the rest.
+//
+// Backup source: if Arctic Shift fails twice for a subreddit, the same
+// read is tried once against Reddit's own logged-out JSON listings (see
+// scripts/lib/redditpublic.mjs). Only if that also fails is the subreddit
+// skipped. After ARCTIC_SHIFT_DOWN_AFTER subreddits in a row where Arctic
+// Shift failed, it's treated as down for the rest of this run and every
+// remaining subreddit goes straight to the backup, so an outage doesn't
+// cost two slow failed requests per subreddit.
+const ARCTIC_SHIFT_DOWN_AFTER = 3;
+let arcticShiftFailStreak = 0;
+let arcticShiftDown = false;
+let backupUsedCount = 0;
+
+async function fetchFromArcticShift(subreddit, query) {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      // Arctic Shift has no "hot"/"top" ranking, only chronological — pull
+      // up to 100 (its per-request max) and let the pain-point heuristic +
+      // engagement threshold below do the real filtering.
+      return query
+        ? await searchSubreddit(subreddit, query, { limit: 100 })
+        : await fetchSubredditPosts(subreddit, { limit: 100 });
+    } catch (err) {
+      if (attempt === 2) throw err;
+      console.warn(`    Arctic Shift request failed (${err.message}), retrying once...`);
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+    }
+  }
+}
+
+async function fetchFromRedditBackup(subreddit, query) {
+  return query
+    ? await searchSubredditPublic(subreddit, query, { limit: 100 })
+    : await fetchSubredditPostsPublic(subreddit, { limit: 100 });
+}
+
 async function scanSubreddit(subreddit, query, targetCategory) {
   console.log(
     `  ${query ? `Searching r/${subreddit} for "${query}"` : `Scanning r/${subreddit}`}${targetCategory ? ` (${targetCategory})` : ''}...`
   );
 
   let recent;
-  for (let attempt = 1; attempt <= 2; attempt++) {
+  let arcticShiftError = 'treated as down for the rest of this run';
+  if (!arcticShiftDown) {
     try {
-      // Arctic Shift has no "hot"/"top" ranking, only chronological — pull
-      // up to 100 (its per-request max) and let the pain-point heuristic +
-      // engagement threshold below do the real filtering.
-      recent = query
-        ? await searchSubreddit(subreddit, query, { limit: 100 })
-        : await fetchSubredditPosts(subreddit, { limit: 100 });
-      break;
+      recent = await fetchFromArcticShift(subreddit, query);
+      arcticShiftFailStreak = 0;
     } catch (err) {
-      if (attempt === 2) {
-        console.warn(`    skipping r/${subreddit} -- Arctic Shift request failed twice: ${err.message}`);
-        return { candidates: [], failed: true };
+      arcticShiftError = `failed twice: ${err.message}`;
+      arcticShiftFailStreak += 1;
+      if (arcticShiftFailStreak >= ARCTIC_SHIFT_DOWN_AFTER) {
+        arcticShiftDown = true;
+        console.warn(
+          `    Arctic Shift failed for ${arcticShiftFailStreak} subreddits in a row -- using the Reddit backup for the rest of this run.`,
+        );
       }
-      console.warn(`    Arctic Shift request failed (${err.message}), retrying once...`);
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+    }
+  }
+
+  if (!recent) {
+    try {
+      recent = await fetchFromRedditBackup(subreddit, query);
+      backupUsedCount += 1;
+      console.log(`    (read from the Reddit backup -- Arctic Shift ${arcticShiftError})`);
+    } catch (err) {
+      console.warn(
+        `    skipping r/${subreddit} -- Arctic Shift ${arcticShiftError}; Reddit backup also failed: ${err.message}`,
+      );
+      return { candidates: [], failed: true };
     }
   }
 
@@ -266,6 +314,9 @@ async function run() {
   const outPath = `scripts/pipeline/output/research-${Date.now()}.json`;
   writeFileSync(outPath, JSON.stringify(balanced, null, 2));
   console.log(`\nWrote ${balanced.length} candidate pain points to ${outPath}`);
+  if (backupUsedCount > 0) {
+    console.log(`(${backupUsedCount} subreddit(s) were read from the Reddit backup because Arctic Shift failed.)`);
+  }
 
   // Across every category/subreddit, this is 0 only when Arctic Shift
   // itself is down (a real outage, not just a quiet news day -- a normal
@@ -278,9 +329,9 @@ async function run() {
   if (balanced.length === 0 && results.length === 0) {
     throw new Error(
       `Found 0 candidate pain points ${abortedEarly ? `(stopped early after ${consecutiveFailures} consecutive subreddit failures)` : 'across every subreddit scanned'} -- ` +
-        'this almost always means Arctic Shift itself is down (check the warnings above for repeated request failures), not that ' +
+        'this almost always means Arctic Shift is down and the Reddit backup was refused too (check the warnings above for repeated request failures), not that ' +
         'Reddit genuinely had nothing today. Stopping here rather than continuing into match/draft with nothing to work with. ' +
-        'Re-run once Arctic Shift recovers.',
+        'Re-run once Arctic Shift recovers (or once Reddit stops refusing the backup requests).',
     );
   }
 }
